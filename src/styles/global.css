@@ -69,6 +69,56 @@
   50% { transform: translateY(-12px); }
 }
 
+@keyframes shimmer {
+  to { background-position: -220% 0; }
+}
+
+/* Electric gradient sweep for the hero name */
+.text-electric {
+  background: linear-gradient(
+    110deg,
+    #cdd6f4 0%,
+    #cba6f7 28%,
+    #f5c2e7 42%,
+    #89b4fa 55%,
+    #cdd6f4 70%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+  filter: drop-shadow(0 0 24px rgb(203 166 247 / 0.25));
+}
+
+/* Terminal boot preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-crust);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#preloader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#preloader .boot-box {
+  width: min(20rem, 86vw);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-subtext1);
+}
+#preloader .boot-box p {
+  min-height: 1.35rem;
+  white-space: nowrap;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--color-crust);

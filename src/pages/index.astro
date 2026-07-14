@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar";
+import ScrollProgress from "../components/ScrollProgress";
 import Hero from "../components/Hero";
 import SkillsSection from "../components/SkillsSection";
 import WorkSection from "../components/WorkSection";
@@ -10,6 +11,7 @@ import ContactSection from "../components/ContactSection";
 ---
 
 <Layout>
+  <ScrollProgress client:load />
   <Navbar client:load />
   <main>
     <Hero client:load />

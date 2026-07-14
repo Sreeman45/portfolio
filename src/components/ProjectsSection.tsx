@@ -14,7 +14,7 @@ export default function ProjectsSection() {
             <Reveal key={p.title} delay={(i % 2) * 0.08}>
               <motion.article
                 whileHover={{ y: -5 }}
-                className="group flex h-full flex-col rounded-xl border border-surface0 bg-base/60 p-5 backdrop-blur-sm transition-colors hover:border-mauve/60"
+                className="group flex h-full flex-col rounded-xl border border-surface0 bg-base/60 p-5 backdrop-blur-sm transition-all duration-300 hover:border-mauve/60 hover:shadow-[0_0_30px_rgba(203,166,247,0.16)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h3 className={`font-display text-lg font-bold ${accentText[p.accent]}`}>

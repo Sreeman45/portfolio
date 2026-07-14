@@ -28,9 +28,9 @@ export default function Hero() {
 
         <motion.h1
           variants={fadeUp}
-          className="font-display text-5xl font-bold tracking-tight text-text sm:text-7xl"
+          className="font-display text-5xl font-bold tracking-tight sm:text-7xl"
         >
-          {profile.shortName}
+          <span className="text-electric">{profile.shortName}</span>
           <span className="text-mauve">.</span>
         </motion.h1>
 

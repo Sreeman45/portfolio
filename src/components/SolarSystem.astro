@@ -15,7 +15,7 @@ const rings = [
   <canvas id="starfield" class="absolute inset-0 h-full w-full"></canvas>
 
   <!-- Solar system, centered, subtle -->
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-60">
+  <div id="solar-sys" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-60 will-change-transform">
     <!-- Sun -->
     <div
       class="absolute top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full animate-sun-pulse"
@@ -66,6 +66,21 @@ const rings = [
   let meteors: Meteor[] = [];
   let w = 0;
   let h = 0;
+  let scrollOffset = 0;
+
+  // Scroll parallax: solar system drifts, rotates and swells slightly as you scroll.
+  const solar = document.getElementById("solar-sys");
+  window.addEventListener(
+    "scroll",
+    () => {
+      scrollOffset = window.scrollY;
+      if (solar && !reduceMotion) {
+        const scale = 1 + Math.min(scrollOffset / 5000, 0.15);
+        solar.style.transform = `translateY(${scrollOffset * -0.05}px) rotate(${scrollOffset * 0.014}deg) scale(${scale})`;
+      }
+    },
+    { passive: true },
+  );
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -103,10 +118,13 @@ const rings = [
 
     for (const s of stars) {
       const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(time * s.speed + s.phase);
+      // Depth parallax: bigger stars drift more with scroll.
+      let y = (s.y - scrollOffset * s.r * 0.09) % h;
+      if (y < 0) y += h;
       ctx.globalAlpha = s.base * tw;
       ctx.fillStyle = "#cdd6f4";
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
 

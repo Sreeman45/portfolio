@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import SolarSystem from "../components/SolarSystem.astro";
+import CursorTrail from "../components/CursorTrail.astro";
 import { profile } from "../data/profile";
 
 interface Props {
@@ -84,7 +85,55 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-screen antialiased">
+    <div id="preloader" aria-hidden="true">
+      <div class="boot-box"></div>
+    </div>
     <SolarSystem />
+    <CursorTrail />
     <slot />
+
+    <script>
+      // Terminal boot sequence — plays once per session, skipped for reduced motion.
+      const pre = document.getElementById("preloader")!;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (sessionStorage.getItem("booted") || reduce) {
+        pre.remove();
+      } else {
+        const box = pre.querySelector(".boot-box")!;
+        const lines: [string, string][] = [
+          ["$ npx sreeman", "color:#a6e3a1"],
+          ["▸ waking the pre-AI era coder…", "color:#cba6f7"],
+          ["▸ loading 1000+ squashed bugs…", "color:#cba6f7"],
+          ["▸ igniting solar system…", "color:#cba6f7"],
+          ["✓ ready.", "color:#a6e3a1"],
+        ];
+        let li = 0;
+        let ci = 0;
+        let p: HTMLParagraphElement;
+        const tick = () => {
+          if (ci === 0) {
+            p = document.createElement("p");
+            p.style.cssText = lines[li][1];
+            box.appendChild(p);
+          }
+          const text = lines[li][0];
+          ci++;
+          p.textContent = text.slice(0, ci);
+          if (ci < text.length) {
+            setTimeout(tick, 11);
+          } else if (++li < lines.length) {
+            ci = 0;
+            setTimeout(tick, 90);
+          } else {
+            sessionStorage.setItem("booted", "1");
+            setTimeout(() => {
+              pre.classList.add("done");
+              setTimeout(() => pre.remove(), 550);
+            }, 260);
+          }
+        };
+        tick();
+      }
+    </script>
   </body>
 </html>
