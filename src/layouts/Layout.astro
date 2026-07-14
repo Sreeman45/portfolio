@@ -1,0 +1,90 @@
+---
+import "../styles/global.css";
+import SolarSystem from "../components/SolarSystem.astro";
+import { profile } from "../data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — Full Stack Developer & AI Engineer`,
+  description = "Full stack developer & AI engineer from Hyderabad. Coder from the pre-AI era — 1000s of bugs squashed by hand, now building digital twins, agentic AI platforms and real-time systems.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.shortName,
+  jobTitle: "Full Stack Developer & AI Engineer",
+  email: `mailto:${profile.email}`,
+  url: canonical.origin,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
+  worksFor: { "@type": "Organization", name: "Zenfinity Energy" },
+  sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.twitter],
+  knowsAbout: [
+    "Full Stack Development",
+    "Generative AI",
+    "Agentic AI",
+    "RAG Systems",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Astro",
+    "Node.js",
+    "LangChain",
+    "AWS",
+  ],
+};
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#11111b" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={profile.name} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:creator" content="@sreeman45" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <SolarSystem />
+    <slot />
+  </body>
+</html>

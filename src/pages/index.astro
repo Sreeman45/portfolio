@@ -1,17 +1,22 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import SkillsSection from "../components/SkillsSection";
+import WorkSection from "../components/WorkSection";
+import ResearchSection from "../components/ResearchSection";
+import ProjectsSection from "../components/ProjectsSection";
+import ContactSection from "../components/ContactSection";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <Navbar client:load />
+  <main>
+    <Hero client:load />
+    <SkillsSection client:visible />
+    <WorkSection client:visible />
+    <ResearchSection client:visible />
+    <ProjectsSection client:visible />
+    <ContactSection client:visible />
+  </main>
+</Layout>
