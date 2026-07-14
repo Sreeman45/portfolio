@@ -1,6 +1,6 @@
 <canvas
   id="cursor-trail"
-  class="pointer-events-none fixed inset-0 z-[70] h-full w-full"
+  class="pointer-events-none fixed inset-0 z-40 h-full w-full"
   aria-hidden="true"></canvas>
 
 <script>
@@ -34,6 +34,9 @@
     window.addEventListener(
       "mousemove",
       (e) => {
+        // No trail over the navbar.
+        const header = document.querySelector("header");
+        if (header && e.clientY <= header.getBoundingClientRect().bottom) return;
         const last = points[points.length - 1];
         // Interpolate on fast flicks so the trail stays continuous.
         if (last && performance.now() - last.t < 40) {

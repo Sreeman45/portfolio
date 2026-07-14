@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SolarSystem from "../components/SolarSystem.astro";
 import CursorTrail from "../components/CursorTrail.astro";
+import Lightning from "../components/Lightning.astro";
 import { profile } from "../data/profile";
 
 interface Props {
@@ -90,6 +91,7 @@ const jsonLd = {
     </div>
     <SolarSystem />
     <CursorTrail />
+    <Lightning />
     <slot />
 
     <script>
@@ -128,6 +130,7 @@ const jsonLd = {
             sessionStorage.setItem("booted", "1");
             setTimeout(() => {
               pre.classList.add("done");
+              window.dispatchEvent(new CustomEvent("boot:done"));
               setTimeout(() => pre.remove(), 550);
             }, 260);
           }
