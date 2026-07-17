@@ -2,13 +2,11 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
-import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://my-portfolio-flame-nine-13.vercel.app",
+  site: "https://sreeman.codes",
   output: "static",
-  adapter: vercel(),
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
